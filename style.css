@@ -1,0 +1,158 @@
+/* Stephen Kiilu — personal academic site
+   Plain CSS, no build step. Burnt orange (#BF5700) matches UT Austin and the CV. */
+
+:root {
+  --text: #1f2328;
+  --muted: #5b636d;
+  --faint: #8a929b;
+  --rule: #e3e6ea;
+  --bg: #ffffff;
+  --bg-soft: #f7f8fa;
+  --accent: #bf5700;
+  --accent-hover: #8f4100;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e8eb;
+    --muted: #a5adb7;
+    --faint: #7d8590;
+    --rule: #2d333b;
+    --bg: #15181c;
+    --bg-soft: #1c2026;
+    --accent: #e8813a;
+    --accent-hover: #f4a168;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap { max-width: 53rem; margin: 0 auto; padding: 0 1.5rem; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: .5rem; background: var(--bg); padding: .4rem .8rem; z-index: 10; }
+
+/* ---------- Top navigation ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(160%) blur(8px);
+  -webkit-backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; color: var(--text); white-space: nowrap; }
+.brand:hover { color: var(--text); text-decoration: none; }
+.nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: 0; padding: 0; justify-content: flex-end; }
+.nav li a { color: var(--muted); font-size: .92rem; }
+.nav li a:hover { color: var(--accent); text-decoration: none; }
+
+/* ---------- Profile ---------- */
+.profile {
+  display: grid; grid-template-columns: 11.5rem 1fr; gap: 2rem; align-items: center;
+  padding: 3.25rem 0 2.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+.portrait {
+  width: 11.5rem; height: 11.5rem; object-fit: cover; border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--rule);
+}
+h1 {
+  font-family: var(--serif); font-weight: 700; font-size: 2.6rem; line-height: 1.1;
+  letter-spacing: -.01em; margin: 0 0 .45rem;
+}
+.role { font-size: 1.15rem; margin: 0; font-weight: 500; }
+.affil { margin: .15rem 0 0; color: var(--muted); }
+.advisor { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
+
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 1.15rem 0 0; }
+.links a {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .3rem .65rem; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--text); font-size: .88rem; background: var(--bg-soft);
+  transition: border-color .15s, color .15s;
+}
+.links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.links svg { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+
+/* ---------- Sections ---------- */
+section { padding: 2.1rem 0 .4rem; }
+h2 {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 700; margin: 0 0 1rem;
+  padding-bottom: .35rem; border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: 1rem; font-weight: 600; margin: 1.4rem 0 .5rem; color: var(--text); }
+h2 + h3, .note + h3 { margin-top: .6rem; }
+p { margin: 0 0 1rem; }
+.note { color: var(--muted); font-size: .93rem; }
+
+.interests { background: var(--bg-soft); border-left: 3px solid var(--accent); padding: .8rem 1.1rem .5rem; border-radius: 0 6px 6px 0; margin-top: 1.25rem; }
+.interests h3 { margin: 0 0 .35rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.interests ul { margin: 0 0 .4rem; padding-left: 1.1rem; columns: 2; column-gap: 2rem; }
+.interests li { break-inside: avoid; margin-bottom: .2rem; }
+
+/* Date + text rows (news, talks, teaching, honors, education) */
+.dated { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.dated li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 1rem; padding: .32rem 0; }
+.dated .date { color: var(--faint); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: .1rem; white-space: nowrap; }
+
+/* Research projects */
+.project { margin-bottom: 1.5rem; }
+.project h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 .15rem; }
+.project .meta { color: var(--faint); font-size: .9rem; margin: 0 0 .5rem; }
+
+/* Publications */
+.pubs { padding-left: 1.4rem; margin: 0 0 .5rem; }
+.pubs li { margin-bottom: .75rem; padding-left: .2rem; }
+.pubs li::marker { color: var(--faint); font-size: .9rem; }
+.me { font-weight: 700; }
+.pub-links { white-space: nowrap; }
+.pub-links a {
+  display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  padding: .05rem .5rem; margin-left: .25rem; border: 1px solid var(--accent); border-radius: 4px;
+}
+.pub-links a:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+.cv-cta { margin-top: .8rem; }
+
+/* Footer */
+.footer { margin-top: 2.5rem; padding-bottom: 2.5rem; color: var(--faint); font-size: .85rem; }
+.footer p { border-top: 1px solid var(--rule); padding-top: 1.1rem; margin: 0; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .nav { flex-direction: column; align-items: flex-start; gap: .25rem; padding: .55rem 1.5rem; }
+  .nav ul { justify-content: flex-start; gap: .1rem .9rem; }
+  .topbar { position: static; }
+  html { scroll-padding-top: 0; }
+  .profile { grid-template-columns: 1fr; text-align: center; gap: 1.25rem; padding-top: 2.25rem; }
+  .portrait { margin: 0 auto; width: 9.5rem; height: 9.5rem; }
+  h1 { font-size: 2.15rem; }
+  .links { justify-content: center; }
+  .interests ul { columns: 1; }
+  .dated li { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media print {
+  .topbar, .links, .skip { display: none; }
+  a { color: inherit; }
+}
